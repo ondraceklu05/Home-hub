@@ -1,305 +1,467 @@
+
 <!DOCTYPE html>
 <html lang="cs">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#081426">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CZ HOME HUB</title>
+
 <style>
-:root{
-  --bg:#081426;--panel:#142641;--panel2:#192f4e;--line:#29415f;
-  --text:#f4f7fc;--muted:#a9bad0;--accent:#77b7ff;
-  --radius:18px;--gap:12px;
+* {
+    box-sizing: border-box;
 }
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden}
-body{
-  background:radial-gradient(ellipse at 15% 0%,#142b49 0%,var(--bg) 58%);
-  color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
-  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+
+body {
+    margin: 0;
+    padding: 14px;
+    background: #080e1b;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    overflow: hidden;
 }
-.app{height:100dvh;min-height:0;padding:clamp(10px,1.5vw,20px);display:flex;flex-direction:column;gap:10px;max-width:1800px;margin:auto}
-.topbar{height:34px;flex:0 0 34px;display:flex;align-items:center;justify-content:space-between;padding:0 3px}
-.brand{font-size:clamp(15px,1.5vw,21px);font-weight:800;letter-spacing:.13em;color:#dceaff}
-.brand span{color:var(--accent)}
-.status{font-size:11px;color:var(--muted);letter-spacing:.08em}
-.dashboard{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,3fr) minmax(270px,1fr);grid-template-rows:minmax(0,1.08fr) minmax(0,.92fr);gap:var(--gap)}
-.card{background:linear-gradient(145deg,rgba(25,47,78,.98),rgba(17,35,59,.98));border:1px solid rgba(120,158,201,.15);border-radius:var(--radius);padding:clamp(12px,1.35vw,20px);min-width:0;min-height:0;overflow:hidden;box-shadow:0 8px 26px rgba(0,0,0,.13)}
-.clock-card{grid-column:1;grid-row:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-.eyebrow{font-size:clamp(10px,.8vw,12px);font-weight:750;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
-.clock{font-size:clamp(76px,13.2vw,190px);line-height:.93;font-weight:800;letter-spacing:-.075em;font-variant-numeric:tabular-nums;white-space:nowrap;margin:7px 0 8px;text-shadow:0 5px 35px rgba(70,140,220,.13)}
-.date{font-size:clamp(12px,1.2vw,17px);color:#b8c9df;font-weight:500}
-.weather-card{grid-column:2;grid-row:1;display:flex;flex-direction:column;gap:7px}
-.card-title{font-size:clamp(12px,1vw,15px);font-weight:800;letter-spacing:.12em;color:#dceaff;margin-bottom:3px}
-.weather-list{display:grid;grid-template-rows:repeat(3,1fr);gap:6px;min-height:0;flex:1}
-.weather-item{background:rgba(7,19,35,.28);border:1px solid rgba(150,180,215,.09);border-radius:13px;padding:7px 10px;display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:8px;min-height:0}
-.weather-icon{font-size:clamp(25px,2.6vw,38px);text-align:center}
-.weather-place{font-size:clamp(11px,1vw,14px);font-weight:700;line-height:1.15}
-.weather-desc{font-size:clamp(9px,.78vw,11px);color:var(--muted);margin-top:3px}
-.temp{font-size:clamp(20px,2.1vw,31px);font-weight:750;font-variant-numeric:tabular-nums}
-.bottom-left{grid-column:1;grid-row:2;display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);min-height:0}
-.holiday-card{display:flex;flex-direction:column;gap:7px}
-.holiday-main{font-size:clamp(13px,1.25vw,18px);font-weight:750}
-.holiday-sub{font-size:clamp(10px,.9vw,13px);color:var(--muted);line-height:1.35}
-.holiday-list{font-size:clamp(10px,.85vw,12px);color:#d6e1ef;line-height:1.5;overflow:hidden}
-.bottom-right{grid-column:2;grid-row:2;display:grid;grid-template-rows:1fr 1fr;gap:var(--gap);min-height:0}
-.tools-card{display:flex;flex-direction:column;gap:7px}
-.quicklinks{display:flex;flex-wrap:wrap;gap:6px}
-a.link,button.link{color:#dceaff;text-decoration:none;background:rgba(7,19,35,.3);border:1px solid rgba(150,180,215,.14);border-radius:9px;padding:7px 9px;font-size:clamp(10px,.8vw,12px);font-weight:650}
-a.link:active,button.link:active{background:#29486d}
-.list-card{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.mini-section{display:flex;flex-direction:column;min-width:0;min-height:0;gap:6px}
-.mini-title{font-size:clamp(11px,.9vw,13px);font-weight:800;color:#dceaff}
-.entry{display:flex;gap:5px}
-.entry input{min-width:0;width:100%;background:#0b1a2e;border:1px solid var(--line);border-radius:8px;color:white;padding:7px 8px;font-size:12px;outline:none}
-.entry button{border:0;border-radius:8px;background:#31577f;color:white;font-size:18px;width:32px;flex:0 0 32px}
-.items{overflow:auto;min-height:0;font-size:11px;color:#d6e1ef;line-height:1.5}
-.items label{display:flex;align-items:center;gap:6px}
-.items input{accent-color:#77b7ff}
-.note{height:100%;min-height:35px;resize:none;background:#0b1a2e;border:1px solid var(--line);border-radius:8px;color:white;padding:7px;font:12px inherit;outline:none}
-.footer{height:15px;flex:0 0 15px;text-align:right;font-size:9px;color:#7187a2}
-@media (max-width:700px){
-  html,body{overflow:auto}
-  .app{height:auto;min-height:100dvh}
-  .dashboard{display:flex;flex-direction:column}
-  .clock-card{min-height:190px}
-  .clock{font-size:clamp(76px,19vw,125px)}
-  .weather-card{min-height:245px}
-  .bottom-left{grid-template-columns:1fr;display:grid}
-  .holiday-card{min-height:125px}
-  .bottom-right{min-height:260px}
-  .footer{margin-top:4px}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 14px;
+    height: calc(100vh - 28px);
 }
-@media (min-width:701px) and (max-height:650px){
-  .app{padding:8px;gap:7px}.dashboard{gap:8px}.card{padding:10px}.topbar{height:25px;flex-basis:25px}
-  .clock{font-size:clamp(68px,11vw,135px);margin:3px 0}.weather-item{padding:4px 7px}
-  .bottom-left,.bottom-right{gap:8px}
+
+.tile {
+    background: #111c30;
+    border: 1px solid #263752;
+    border-radius: 24px;
+    padding: 22px;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
 }
-@media (min-width:701px) and (orientation:portrait){
-  .dashboard{grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr)}
-  .clock{font-size:clamp(75px,11vw,145px)}
+
+.clock-tile {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.clock {
+    font-size: clamp(100px, 17vw, 270px);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -7px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.date {
+    margin-top: 20px;
+    font-size: clamp(20px, 2.5vw, 34px);
+    color: #aabbd4;
+}
+
+.tile-title {
+    font-size: clamp(20px, 2vw, 28px);
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #dce8fa;
+}
+
+.weather-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.weather-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #1a2942;
+    border-radius: 16px;
+    padding: 12px 16px;
+    gap: 10px;
+}
+
+.weather-city {
+    font-size: clamp(16px, 1.8vw, 24px);
+    font-weight: bold;
+}
+
+.weather-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: clamp(17px, 2vw, 27px);
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.weather-icon {
+    font-size: clamp(25px, 3vw, 38px);
+}
+
+.weather-small {
+    color: #aabbd4;
+    font-size: 13px;
+    text-align: right;
+}
+
+.name-day {
+    font-size: clamp(15px, 1.6vw, 22px);
+    line-height: 1.8;
+    color: #e2eafa;
+}
+
+.name-country {
+    color: #8ebcff;
+    font-size: clamp(17px, 1.8vw, 24px);
+    font-weight: bold;
+    margin-top: 8px;
+    margin-bottom: 4px;
+}
+
+.notes {
+    width: 100%;
+    height: calc(100% - 55px);
+    resize: none;
+    border: 0;
+    outline: none;
+    background: #1a2942;
+    color: white;
+    border-radius: 16px;
+    padding: 16px;
+    font-family: Arial, sans-serif;
+    font-size: clamp(17px, 1.7vw, 23px);
+    line-height: 1.5;
+}
+
+.notes::placeholder {
+    color: #8496b1;
+}
+
+@media (max-height: 700px) and (min-width: 701px) {
+    .tile {
+        padding: 14px;
+    }
+
+    .clock {
+        font-size: clamp(86px, 14vw, 190px);
+    }
+
+    .date {
+        margin-top: 10px;
+    }
+
+    .tile-title {
+        margin-bottom: 10px;
+    }
+
+    .weather-list {
+        gap: 7px;
+    }
+
+    .weather-item {
+        padding: 8px 12px;
+    }
+
+    .name-day {
+        line-height: 1.55;
+    }
+}
+
+@media (max-width: 700px) {
+    body {
+        height: auto;
+        min-height: 100vh;
+        overflow: auto;
+        padding: 10px;
+    }
+
+    .dashboard {
+        height: auto;
+        min-height: calc(100vh - 20px);
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(4, minmax(230px, auto));
+        gap: 10px;
+    }
+
+    .tile {
+        padding: 18px;
+    }
+
+    .clock {
+        font-size: clamp(90px, 25vw, 160px);
+    }
+
+    .date {
+        font-size: 20px;
+    }
+
+    .notes {
+        height: 180px;
+    }
 }
 </style>
 </head>
+
 <body>
-<div class="app">
-  <header class="topbar">
-    <div class="brand">CZ <span>HOME</span> HUB</div>
-    <div class="status" id="updated">NAČÍTÁM DATA…</div>
-  </header>
 
-  <main class="dashboard">
-    <section class="card clock-card">
-      <div class="eyebrow">Aktuální čas</div>
-      <div class="clock" id="clock">--:--</div>
-      <div class="date" id="date">Načítám datum…</div>
+<div class="dashboard">
+
+    <!-- HODINY A DATUM -->
+    <section class="tile clock-tile">
+        <div class="clock" id="clock">00:00</div>
+        <div class="date" id="date">Načítám datum...</div>
     </section>
 
-    <section class="card weather-card">
-      <div class="card-title">POČASÍ</div>
-      <div class="weather-list">
-        <div class="weather-item">
-          <div class="weather-icon" id="icon0">⏳</div>
-          <div><div class="weather-place">Rosice u Brna</div><div class="weather-desc" id="desc0">Načítám…</div></div>
-          <div class="temp" id="temp0">--°</div>
+    <!-- POČASÍ -->
+    <section class="tile">
+        <div class="tile-title">🌤️ Počasí</div>
+        <div class="weather-list">
+
+            <div class="weather-item">
+                <div class="weather-city">Rosice u Brna</div>
+                <div class="weather-info">
+                    <span class="weather-icon" id="icon-rosice">⏳</span>
+                    <span id="temp-rosice">-- °C</span>
+                </div>
+            </div>
+
+            <div class="weather-item">
+                <div class="weather-city">Šumperk</div>
+                <div class="weather-info">
+                    <span class="weather-icon" id="icon-sumperk">⏳</span>
+                    <span id="temp-sumperk">-- °C</span>
+                </div>
+            </div>
+
+            <div class="weather-item">
+                <div class="weather-city">Borský Mikuláš</div>
+                <div class="weather-info">
+                    <span class="weather-icon" id="icon-borsky">⏳</span>
+                    <span id="temp-borsky">-- °C</span>
+                </div>
+            </div>
+
         </div>
-        <div class="weather-item">
-          <div class="weather-icon" id="icon1">⏳</div>
-          <div><div class="weather-place">Šumperk</div><div class="weather-desc" id="desc1">Načítám…</div></div>
-          <div class="temp" id="temp1">--°</div>
+        <div class="weather-small" id="weather-update" style="margin-top:12px">
+            Načítám počasí...
         </div>
-        <div class="weather-item">
-          <div class="weather-icon" id="icon2">⏳</div>
-          <div><div class="weather-place">Borský Mikuláš</div><div class="weather-desc" id="desc2">Načítám…</div></div>
-          <div class="temp" id="temp2">--°</div>
-        </div>
-      </div>
     </section>
 
-    <section class="bottom-left">
-      <div class="card holiday-card">
-        <div class="card-title">🇨🇿 ČESKÉ SVÁTKY</div>
-        <div class="holiday-main" id="czToday">Načítám…</div>
-        <div class="holiday-sub" id="czDate"></div>
-        <div class="holiday-list" id="czNext"></div>
-      </div>
-      <div class="card holiday-card">
-        <div class="card-title">🇸🇰 SLOVENSKÉ MENINY</div>
-        <div class="holiday-main" id="skToday">Načítám…</div>
-        <div class="holiday-sub" id="skDate"></div>
-        <div class="holiday-list" id="skNext"></div>
-      </div>
+    <!-- JMENINY -->
+    <section class="tile">
+        <div class="tile-title">🎉 Jmeniny</div>
+
+        <div class="name-country">🇨🇿 Česko</div>
+        <div class="name-day" id="cz-names">
+            Načítám jmeniny...
+        </div>
+
+        <div class="name-country">🇸🇰 Slovensko</div>
+        <div class="name-day" id="sk-names">
+            Načítám jmeniny...
+        </div>
     </section>
 
-    <section class="bottom-right">
-      <div class="card tools-card">
-        <div class="card-title">RYCHLÉ ODKAZY</div>
-        <div class="quicklinks">
-          <a class="link" href="https://www.google.com/maps" target="_blank" rel="noopener">Doprava / Mapy</a>
-          <a class="link" href="https://www.idos.cz/" target="_blank" rel="noopener">IDOS</a>
-          <a class="link" href="https://www.icloud.com/calendar/" target="_blank" rel="noopener">iCloud Kalendář</a>
-          <a class="link" href="https://www.icloud.com/reminders/" target="_blank" rel="noopener">Připomínky</a>
-          <a class="link" href="https://www.seznam.cz/" target="_blank" rel="noopener">Zprávy</a>
-          <a class="link" href="https://www.novinky.cz/" target="_blank" rel="noopener">Novinky</a>
-        </div>
-      </div>
-
-      <div class="card list-card">
-        <div class="mini-section">
-          <div class="mini-title">NÁKUPNÍ SEZNAM</div>
-          <div class="entry">
-            <input id="shoppingInput" placeholder="Přidat položku…" aria-label="Nová položka">
-            <button id="addShopping" aria-label="Přidat">+</button>
-          </div>
-          <div class="items" id="shoppingItems"></div>
-        </div>
-        <div class="mini-section">
-          <div class="mini-title">POZNÁMKY</div>
-          <textarea class="note" id="notes" placeholder="Rodinné poznámky…"></textarea>
-        </div>
-      </div>
+    <!-- RYCHLÉ POZNÁMKY -->
+    <section class="tile">
+        <div class="tile-title">📝 Rychlé poznámky</div>
+        <textarea
+            class="notes"
+            id="notes"
+            placeholder="Sem si můžeš napsat rychlé poznámky..."
+        ></textarea>
     </section>
-  </main>
 
-  <div class="footer">CZ HOME HUB · Počasí se obnovuje každých 5 minut</div>
 </div>
 
 <script>
-const places=[
- {name:"Rosice u Brna",lat:49.1823,lon:16.3879},
- {name:"Šumperk",lat:49.9653,lon:16.9706},
- {name:"Borský Mikuláš",lat:48.6042,lon:17.2196}
+// HODINY A DATUM
+
+function updateClock() {
+    const now = new Date();
+
+    document.getElementById("clock").textContent =
+        now.toLocaleTimeString("cs-CZ", {
+            hour: "2-digit",
+            minute: "2-digit"
+        });
+
+    document.getElementById("date").textContent =
+        now.toLocaleDateString("cs-CZ", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
+
+// POČASÍ
+
+const locations = [
+    {
+        id: "rosice",
+        name: "Rosice",
+        lat: 49.1823,
+        lon: 16.3879
+    },
+    {
+        id: "sumperk",
+        name: "Šumperk",
+        lat: 49.9653,
+        lon: 16.9706
+    },
+    {
+        id: "borsky",
+        name: "Borský Mikuláš",
+        lat: 48.6047,
+        lon: 17.2194
+    }
 ];
 
-function updateClock(){
- const now=new Date();
- document.getElementById("clock").textContent=
-  new Intl.DateTimeFormat("cs-CZ",{hour:"2-digit",minute:"2-digit",hour12:false}).format(now);
- document.getElementById("date").textContent=
-  new Intl.DateTimeFormat("cs-CZ",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(now);
-}
-updateClock();
-setInterval(updateClock,1000);
-
-function weatherInfo(code,isDay){
- if(code===0)return [isDay?"☀️":"🌙","Jasno"];
- if(code===1)return [isDay?"🌤️":"🌙","Převážně jasno"];
- if(code===2)return ["⛅","Polojasno"];
- if(code===3)return ["☁️","Zataženo"];
- if([45,48].includes(code))return ["🌫️","Mlha"];
- if([51,53,55,56,57].includes(code))return ["🌦️","Mrholení"];
- if([61,63,65,66,67,80,81,82].includes(code))return ["🌧️","Déšť"];
- if([71,73,75,77,85,86].includes(code))return ["❄️","Sněžení"];
- if([95,96,99].includes(code))return ["⛈️","Bouřka"];
- return ["🌡️","Proměnlivo"];
+function weatherIcon(code) {
+    if (code === 0) return "☀️";
+    if (code === 1 || code === 2) return "🌤️";
+    if (code === 3) return "☁️";
+    if (code === 45 || code === 48) return "🌫️";
+    if ([51, 53, 55, 56, 57].includes(code)) return "🌦️";
+    if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return "🌧️";
+    if ([71, 73, 75, 77, 85, 86].includes(code)) return "❄️";
+    if ([95, 96, 99].includes(code)) return "⛈️";
+    return "🌡️";
 }
 
-async function loadWeather(){
- await Promise.all(places.map(async(p,i)=>{
-  try{
-   const url=`https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&current=temperature_2m,weather_code,is_day&timezone=auto`;
-   const r=await fetch(url);
-   if(!r.ok)throw new Error("weather");
-   const d=await r.json();
-   const c=d.current;
-   const [icon,desc]=weatherInfo(c.weather_code,c.is_day);
-   document.getElementById("icon"+i).textContent=icon;
-   document.getElementById("desc"+i).textContent=desc;
-   document.getElementById("temp"+i).textContent=Math.round(c.temperature_2m)+"°";
-  }catch(e){
-   document.getElementById("desc"+i).textContent="Počasí není dostupné";
-  }
- }));
- document.getElementById("updated").textContent="AKTUALIZOVÁNO "+
-  new Intl.DateTimeFormat("cs-CZ",{hour:"2-digit",minute:"2-digit"}).format(new Date());
-}
-loadWeather();
-setInterval(loadWeather,300000);
+async function loadWeather(location) {
+    const url =
+        "https://api.open-meteo.com/v1/forecast" +
+        "?latitude=" + location.lat +
+        "&longitude=" + location.lon +
+        "&current=temperature_2m,weather_code" +
+        "&timezone=Europe%2FPrague";
 
-function escapeHtml(s){
- return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error("Počasí není dostupné");
+
+        const data = await response.json();
+        const current = data.current;
+
+        document.getElementById("temp-" + location.id).textContent =
+            Math.round(current.temperature_2m) + " °C";
+
+        document.getElementById("icon-" + location.id).textContent =
+            weatherIcon(current.weather_code);
+
+    } catch (error) {
+        document.getElementById("temp-" + location.id).textContent = "-- °C";
+        document.getElementById("icon-" + location.id).textContent = "❓";
+    }
 }
 
-async function loadHolidays(){
- const year=new Date().getFullYear();
- try{
-  const [cz,sk]=await Promise.all([
-   fetch(`https://date.nager.at/api/v3/PublicHolidays/${year}/CZ`).then(r=>r.json()),
-   fetch(`https://date.nager.at/api/v3/PublicHolidays/${year}/SK`).then(r=>r.json())
-  ]);
-  const today=new Date().toLocaleDateString("en-CA");
-  function render(data,prefix,empty){
-   const current=data.find(x=>x.date===today);
-   document.getElementById(prefix+"Today").textContent=
-    current?(current.localName||current.name):empty;
-   document.getElementById(prefix+"Date").textContent=
-    current?"Dnešní svátek":"Dnes není státní svátek";
-   const upcoming=data.filter(x=>x.date>=today).slice(0,3);
-   document.getElementById(prefix+"Next").innerHTML=upcoming.map(x=>
-    `${new Date(x.date+"T12:00:00").toLocaleDateString("cs-CZ",{day:"numeric",month:"numeric"})} · ${escapeHtml(x.localName||x.name)}`
-   ).join("<br>");
-  }
-  render(cz,"cz","Dnes nemá svátek nikdo");
-  render(sk,"sk","Dnes nemá meniny nikto");
- }catch(e){
-  document.getElementById("czToday").textContent="Svátky se nepodařilo načíst";
-  document.getElementById("skToday").textContent="Meniny se nepodařilo načíst";
- }
-}
-loadHolidays();
+async function loadAllWeather() {
+    await Promise.all(locations.map(loadWeather));
 
-const STORE="cz-home-hub-v2";
-let shopping=JSON.parse(localStorage.getItem(STORE+"_shopping")||"[]");
-const shoppingItems=document.getElementById("shoppingItems");
+    document.getElementById("weather-update").textContent =
+        "Aktuální počasí • " +
+        new Date().toLocaleTimeString("cs-CZ", {
+            hour: "2-digit",
+            minute: "2-digit"
+        });
+}
 
-function saveShopping(){
- localStorage.setItem(STORE+"_shopping",JSON.stringify(shopping));
- renderShopping();
+loadAllWeather();
+setInterval(loadAllWeather, 15 * 60 * 1000);
+
+
+// JMENINY ČESKO A SLOVENSKO
+
+function formatDate(date) {
+    return {
+        day: date.getDate(),
+        month: date.getMonth() + 1
+    };
 }
-function renderShopping(){
- shoppingItems.innerHTML="";
- shopping.forEach((item,index)=>{
-  const label=document.createElement("label");
-  const check=document.createElement("input");
-  check.type="checkbox";
-  check.checked=!!item.done;
-  check.addEventListener("change",()=>{
-   shopping[index].done=check.checked;
-   saveShopping();
-  });
-  const span=document.createElement("span");
-  span.textContent=item.text;
-  if(item.done)span.style.textDecoration="line-through";
-  const del=document.createElement("button");
-  del.textContent="×";
-  del.style.cssText="margin-left:auto;background:none;border:0;color:#9eb3ce;font-size:16px";
-  del.addEventListener("click",()=>{
-   shopping.splice(index,1);
-   saveShopping();
-  });
-  label.append(check,span,del);
-  shoppingItems.append(label);
- });
+
+async function getNameDay(country, date) {
+    const d = formatDate(date);
+
+    const url =
+        "https://nameday.abalin.net/api/V1/getdate" +
+        "?country=" + country +
+        "&day=" + d.day +
+        "&month=" + d.month;
+
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("Jmeniny nejsou dostupné");
+
+    const data = await response.json();
+
+    return data.nameday
+        ? data.nameday[country]
+        : data[country] || data.name || "Informace není dostupná";
 }
-function addShopping(){
- const input=document.getElementById("shoppingInput");
- const value=input.value.trim();
- if(!value)return;
- shopping.push({text:value,done:false});
- input.value="";
- saveShopping();
+
+async function loadNameDays(country, elementId) {
+    const today = new Date();
+    const tomorrow = new Date();
+    tomorrow.setDate(today.getDate() + 1);
+
+    const element = document.getElementById(elementId);
+
+    try {
+        const [todayName, tomorrowName] = await Promise.all([
+            getNameDay(country, today),
+            getNameDay(country, tomorrow)
+        ]);
+
+        element.innerHTML =
+            today.toLocaleDateString("cs-CZ", {
+                day: "numeric",
+                month: "numeric"
+            }) + " má svátek " + todayName +
+            "<br>" +
+            tomorrow.toLocaleDateString("cs-CZ", {
+                day: "numeric",
+                month: "numeric"
+            }) + " má svátek " + tomorrowName;
+
+    } catch (error) {
+        element.textContent = "Jmeniny se nepodařilo načíst.";
+    }
 }
-document.getElementById("addShopping").addEventListener("click",addShopping);
-document.getElementById("shoppingInput").addEventListener("keydown",e=>{
- if(e.key==="Enter")addShopping();
+
+loadNameDays("cz", "cz-names");
+loadNameDays("sk", "sk-names");
+
+
+// RYCHLÉ POZNÁMKY – AUTOMATICKÉ UKLÁDÁNÍ
+
+const notes = document.getElementById("notes");
+const storageKey = "cz-home-hub-quick-notes";
+
+try {
+    notes.value = localStorage.getItem(storageKey) || "";
+} catch (error) {
+    notes.value = "";
+}
+
+notes.addEventListener("input", function() {
+    try {
+        localStorage.setItem(storageKey, notes.value);
+    } catch (error) {
+        // Ukládání nemusí být v prohlížeči dostupné.
+    }
 });
-renderShopping();
 
-const notes=document.getElementById("notes");
-notes.value=localStorage.getItem(STORE+"_notes")||"";
-notes.addEventListener("input",()=>{
- localStorage.setItem(STORE+"_notes",notes.value);
-});
 </script>
+
 </body>
 </html>

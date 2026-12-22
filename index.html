@@ -28,16 +28,16 @@ html, body {
 }
 
 body {
-    padding: 12px;
+    padding: 10px;
     overflow: hidden;
 }
 
 .dashboard {
-    height: calc(100dvh - 24px);
+    height: calc(100dvh - 20px);
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 12px;
+    gap: 10px;
 }
 
 .tile {
@@ -47,7 +47,7 @@ body {
     background: var(--tile);
     border: 1px solid #293b58;
     border-radius: 22px;
-    padding: 18px;
+    padding: 16px;
 }
 
 .clock-tile {
@@ -59,7 +59,7 @@ body {
 }
 
 .clock {
-    font-size: clamp(100px, 15vw, 230px);
+    font-size: clamp(100px, 14vw, 210px);
     font-weight: 900;
     line-height: .95;
     letter-spacing: -5px;
@@ -68,13 +68,13 @@ body {
 }
 
 .date {
-    margin-top: 15px;
+    margin-top: 12px;
     color: var(--muted);
-    font-size: clamp(19px, 2.2vw, 30px);
+    font-size: clamp(19px, 2vw, 29px);
 }
 
 .heading {
-    font-size: clamp(21px, 2.1vw, 30px);
+    font-size: clamp(21px, 2vw, 29px);
     font-weight: 800;
     margin-bottom: 12px;
 }
@@ -82,39 +82,40 @@ body {
 .weather-list {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 9px;
+    height: calc(100% - 55px);
 }
 
 .weather-item {
     background: var(--inner);
     border-radius: 15px;
-    min-height: 0;
     flex: 1;
+    min-height: 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 8px 14px;
+    padding: 8px 13px;
     gap: 8px;
 }
 
 .weather-city {
-    font-size: clamp(17px, 2vw, 27px);
+    font-size: clamp(17px, 1.8vw, 26px);
     font-weight: bold;
 }
 
 .weather-right {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     white-space: nowrap;
 }
 
 .weather-icon {
-    font-size: clamp(34px, 4vw, 58px);
+    font-size: clamp(34px, 3.7vw, 54px);
 }
 
 .temperature {
-    font-size: clamp(30px, 3.8vw, 53px);
+    font-size: clamp(30px, 3.5vw, 50px);
     font-weight: 900;
     font-variant-numeric: tabular-nums;
 }
@@ -122,25 +123,27 @@ body {
 .weather-update {
     color: var(--muted);
     text-align: right;
-    font-size: 13px;
-    margin-top: 8px;
+    font-size: 12px;
+    margin-top: 5px;
 }
 
 .name-country {
     color: var(--blue);
-    font-size: clamp(18px, 2vw, 25px);
+    font-size: clamp(18px, 1.9vw, 25px);
     font-weight: bold;
-    margin: 7px 0 3px;
+    margin: 8px 0 4px;
 }
 
 .name-line {
     font-size: clamp(16px, 1.8vw, 23px);
-    line-height: 1.5;
+    line-height: 1.55;
     color: #e7eefb;
 }
 
-.name-error {
-    color: #ffbd8b;
+.name-status {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 8px;
 }
 
 .notes {
@@ -162,36 +165,38 @@ body {
     color: #9aabc4;
 }
 
-/* IPAD A OSTATNI TABLETY NA ŠÍŘKU */
+/* IPAD A TABLET NA ŠÍŘKU */
 @media (min-width: 701px) and (orientation: landscape) {
-    body { padding: 9px; }
+    body { padding: 8px; }
 
     .dashboard {
-        height: calc(100dvh - 18px);
-        gap: 9px;
-        grid-template-rows: 1fr 1fr;
+        height: calc(100dvh - 16px);
+        gap: 8px;
     }
 
-    .tile { padding: 13px; }
+    .tile { padding: 12px; }
 
     .clock {
-        font-size: clamp(100px, 13.5vw, 205px);
+        font-size: clamp(95px, 13vw, 190px);
     }
 
     .date { margin-top: 8px; }
 
     .heading { margin-bottom: 8px; }
 
-    .weather-list { gap: 7px; }
+    .weather-list {
+        gap: 6px;
+        height: calc(100% - 45px);
+    }
 
-    .weather-item { padding: 5px 12px; }
+    .weather-item { padding: 5px 10px; }
 
-    .weather-icon { font-size: clamp(30px, 3.3vw, 48px); }
+    .weather-icon { font-size: clamp(30px, 3.2vw, 45px); }
 
-    .temperature { font-size: clamp(28px, 3.2vw, 45px); }
+    .temperature { font-size: clamp(28px, 3vw, 43px); }
 }
 
-/* MOBIL */
+/* MOBIL A TABLET NA VÝŠKU */
 @media (max-width: 700px), (orientation: portrait) and (max-width: 1024px) {
     body {
         height: auto;
@@ -233,11 +238,13 @@ body {
 
 <div class="dashboard">
 
+    <!-- HODINY -->
     <section class="tile clock-tile">
         <div class="clock" id="clock">00:00</div>
         <div class="date" id="date">Načítám datum...</div>
     </section>
 
+    <!-- POČASÍ -->
     <section class="tile">
         <div class="heading">🌤️ POČASÍ</div>
 
@@ -274,16 +281,20 @@ body {
         </div>
     </section>
 
+    <!-- JMENINY -->
     <section class="tile">
         <div class="heading">🎉 JMENINY</div>
 
         <div class="name-country">🇨🇿 ČESKO</div>
-        <div class="name-line" id="cz-names">Načítám...</div>
+        <div class="name-line" id="cz-names">Načítám české jmeniny...</div>
 
         <div class="name-country">🇸🇰 SLOVENSKO</div>
-        <div class="name-line" id="sk-names">Načítám...</div>
+        <div class="name-line" id="sk-names">Načítám slovenské meniny...</div>
+
+        <div class="name-status" id="name-status"></div>
     </section>
 
+    <!-- POZNÁMKY -->
     <section class="tile">
         <div class="heading">📝 RYCHLÉ POZNÁMKY</div>
         <textarea
@@ -297,7 +308,7 @@ body {
 
 <script>
 
-// HODINY
+// HODINY A DATUM
 
 function updateClock() {
     const now = new Date();
@@ -353,7 +364,7 @@ async function loadWeather(place) {
 
     try {
         const response = await fetch(url);
-        if (!response.ok) throw new Error("Chyba počasí");
+        if (!response.ok) throw new Error("Počasí není dostupné");
 
         const data = await response.json();
 
@@ -384,66 +395,102 @@ loadAllWeather();
 setInterval(loadAllWeather, 15 * 60 * 1000);
 
 
-// JMENINY
-// API vrací seznam ve formátu [{date, name}]
+// JMENINY – ČESKO
+// Zdroj vrací dnešní a zítřejší jmeniny v jednom JSON souboru.
 
-function dateCode(date) {
-    return String(date.getDate()).padStart(2, "0") +
-        String(date.getMonth() + 1).padStart(2, "0");
-}
-
-function displayDate(date) {
-    return date.getDate() + "." + (date.getMonth() + 1) + ".";
-}
-
-async function getNameDay(country, date) {
-    const url = "https://svatky.adresa.info/json?lang=" +
-        country + "&date=" + dateCode(date);
-
-    const response = await fetch(url);
-
-    if (!response.ok) {
-        throw new Error("Jmeniny nejsou dostupné");
-    }
-
-    const data = await response.json();
-
-    if (Array.isArray(data) && data.length > 0) {
-        return data.map(item => item.name).filter(Boolean).join(", ");
-    }
-
-    if (data && data.name) return data.name;
-
-    return "není uvedeno";
-}
-
-async function loadNameDays(country, elementId) {
-    const element = document.getElementById(elementId);
-
-    const today = new Date();
-    const tomorrow = new Date();
-    tomorrow.setDate(today.getDate() + 1);
+async function loadCzechNames() {
+    const element = document.getElementById("cz-names");
 
     try {
-        const [todayName, tomorrowName] = await Promise.all([
-            getNameDay(country, today),
-            getNameDay(country, tomorrow)
-        ]);
+        const response = await fetch(
+            "https://svatek-dnes.cz/api/today",
+            { cache: "no-store" }
+        );
 
-        element.classList.remove("name-error");
+        if (!response.ok) {
+            throw new Error("Český kalendář není dostupný");
+        }
+
+        const data = await response.json();
+
+        if (!data.namesText || !data.tomorrow) {
+            throw new Error("Neplatná data");
+        }
+
+        const todayLabel = data.label || "Dnes";
+        const tomorrowLabel = data.tomorrow.label || "Zítra";
 
         element.innerHTML =
-            displayDate(today) + " má svátek <b>" +
-            escapeHtml(todayName) + "</b><br>" +
-            displayDate(tomorrow) + " má svátek <b>" +
-            escapeHtml(tomorrowName) + "</b>";
+            escapeHtml(todayLabel) +
+            " má svátek <b>" +
+            escapeHtml(data.namesText) +
+            "</b><br>" +
+            escapeHtml(tomorrowLabel) +
+            " má svátek <b>" +
+            escapeHtml(data.tomorrow.namesText || "není uvedeno") +
+            "</b>";
 
     } catch (error) {
-        element.classList.add("name-error");
         element.textContent =
-            "Jmeniny se nepodařilo načíst. Zkus obnovit stránku.";
+            "České jmeniny se nepodařilo načíst.";
     }
 }
+
+
+// JMENINY – SLOVENSKO
+// JSON obsahuje měsíce očíslované 0–11
+// a dny v jednotlivých měsících.
+
+async function loadSlovakNames() {
+    const element = document.getElementById("sk-names");
+
+    const url =
+        "https://raw.githubusercontent.com/zoltancsontos/slovak-name-days-json/master/slovak-nameday-list.json";
+
+    try {
+        const response = await fetch(url, { cache: "no-store" });
+
+        if (!response.ok) {
+            throw new Error("Slovenský kalendář není dostupný");
+        }
+
+        const calendar = await response.json();
+
+        const today = new Date();
+        const tomorrow = new Date();
+        tomorrow.setDate(today.getDate() + 1);
+
+        function findName(date) {
+            const month = String(date.getMonth());
+            const day = String(date.getDate());
+
+            const names = calendar[month] && calendar[month][day];
+
+            return names || "meniny nejsou uvedeny";
+        }
+
+        function formatDate(date) {
+            return date.getDate() + ". " + (date.getMonth() + 1) + ".";
+        }
+
+        element.innerHTML =
+            escapeHtml(formatDate(today)) +
+            " má meniny <b>" +
+            escapeHtml(findName(today)) +
+            "</b><br>" +
+            escapeHtml(formatDate(tomorrow)) +
+            " má meniny <b>" +
+            escapeHtml(findName(tomorrow)) +
+            "</b>";
+
+    } catch (error) {
+        element.textContent =
+            "Slovenské meniny se nepodařilo načíst.";
+    }
+}
+
+
+// OCHRANA TEXTU
 
 function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, function(char) {
@@ -457,8 +504,17 @@ function escapeHtml(value) {
     });
 }
 
-loadNameDays("cs", "cz-names");
-loadNameDays("sk", "sk-names");
+
+// NAČTENÍ OBOU KALENDÁŘŮ
+
+async function loadAllNames() {
+    await Promise.all([
+        loadCzechNames(),
+        loadSlovakNames()
+    ]);
+}
+
+loadAllNames();
 
 
 // POZNÁMKY – AUTOMATICKÉ UKLÁDÁNÍ
